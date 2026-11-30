@@ -84,7 +84,7 @@ export default function ComponenteIntegrador() {
     </>
   );
 }
-
+//set tareas sirve para modificar el valor
 //si esta marcado es true sino esta marcado es false
 //checkbox es como un placeholder solo que en ves de mostrar
 //una entrada de texto, podes marcar opciones dependiendo de

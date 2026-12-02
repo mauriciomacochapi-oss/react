@@ -1,89 +1,56 @@
 import { useState } from "react";
+//se importan los hooks para poder utilizarlos, useState, useEffect, useRef
 
 export default function ComponenteIntegrador() {
-  //spread operator para el set de los nuevos elementos con el array anterior
-  const [elementos, setElementos] = useState([]);
-  const [tarea, setTareas] = useState("");
+  const [tarea, setTarea] = useState("");
+  const [tareas, setTareas] = useState([]);
+  //esta funcion te permite agregar una tarea y la borra con el input
+  function agregarTarea() {
+    setTareas([...tareas, { nombre: tarea, comprado: false }]);
+    setTarea("");
+  }
+  function cambiarEstado(indice) {
+    const nuevasTareas = [...tareas];
 
-  function handleElementos() {
-    tarea.trim() !== "" &&
-      setElementos([
-        ...elementos,
-        {
-          texto: tarea,
-          completada: false,
-        },
-      ]);
+    nuevasTareas[indice].comprado = !nuevasTareas[indice].comprado;
 
-    setTareas("");
+    setTareas(nuevasTareas);
   }
 
-  function handleInput(inputValue) {}
-
-  //funcion para marcar o desmarcar una tarea
-  function handleCheckbox(index) {
-    const nuevosElementos = [...elementos];
-
-    nuevosElementos[index].completada = !nuevosElementos[index].completada;
-
-    setElementos(nuevosElementos);
-  }
-
-  //funcion para eliminar una tarea
-  function handleEliminar(index) {
-    const nuevosElementos = elementos.filter((elemento, i) => i !== index);
-
-    setElementos(nuevosElementos);
-  }
-
-  //funcion para contar las tareas pendientes
-  const tareasPendientes = elementos.filter(
-    (elemento) => elemento.completada === false,
-  ).length;
-
-  //placeholder es la entrada de texto que esta dentro dentro del input
-  //como guardar la nueva tarea en una nueva carrilla
   return (
-    <>
-      <div>
-        <input
-          type="text"
-          placeholder="ingreso de tareas"
-          id="tareas"
-          name="tareas"
-          value={tarea}
-          onChange={(event) => setTareas(event.target.value)}
-        />
+    <div>
+      <p>Componente integrador</p>
+      <input
+        type="text"
+        placeholder="Agregar tareas"
+        value={tarea}
+        onChange={(evento) => setTarea(evento.target.value)}
+      />
 
-        <button onClick={handleElementos}>Agregar tarea</button>
+      <button onClick={agregarTarea}>Agregar</button>
 
-        {/* texto que muestra las tareas pendientes */}
-        <p>Te faltan {tareasPendientes} tareas por completar</p>
+      {tareas.map((tarea, indice) => (
+        <div key={indice}>
+          <input
+            type="checkbox"
+            checked={tarea.comprado}
+            onChange={() => cambiarEstado(indice)}
+          />
 
-        {elementos &&
-          elementos.map((elemento, index) => (
-            <div key={index}>
-              <p
-                style={{
-                  textDecoration: elemento.completada ? "line-through" : "none",
-                }}
-              >
-                {elemento.texto}
-              </p>
-
-              <input
-                type="checkbox"
-                checked={elemento.completada}
-                onChange={() => handleCheckbox(index)}
-              />
-
-              <button onClick={() => handleEliminar(index)}>x</button>
-            </div>
-          ))}
-      </div>
-    </>
+          <p>{tarea.nombre}</p>
+        </div>
+      ))}
+    </div>
   );
 }
+
+//spread operator para el set de los nuevos elementos con el array anterior
+//funcion para marcar o desmarcar una tarea
+//funcion para eliminar una tarea
+//funcion para contar las tareas pendientes
+//placeholder es la entrada de texto que esta dentro dentro del input
+//como guardar la nueva tarea en una nueva carrilla
+
 //set tareas sirve para modificar el valor
 //si esta marcado es true sino esta marcado es false
 //checkbox es como un placeholder solo que en ves de mostrar

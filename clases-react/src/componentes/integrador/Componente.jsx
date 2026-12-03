@@ -1,14 +1,33 @@
+
 import { useState } from "react";
-//se importan los hooks para poder utilizarlos, useState, useEffect, useRef
 
 export default function ComponenteIntegrador() {
   const [tarea, setTarea] = useState("");
   const [tareas, setTareas] = useState([]);
-  //esta funcion te permite agregar una tarea y la borra con el input
+
+  // Funcion para agregar una tarea
   function agregarTarea() {
-    setTareas([...tareas, { nombre: tarea, comprado: false }]);
+    const texto = tarea.trim();
+
+    // Evita agregar tareas vacias
+    if (texto === "") {
+      return;
+    }
+
+    // Creamos una nueva tarea
+    const nuevaTarea = {
+      nombre: texto,
+      comprado: false
+    };
+
+    // Agregamos la tarea al arreglo
+    setTareas([...tareas, nuevaTarea]);
+
+    // Limpiamos el input
     setTarea("");
   }
+
+  // Funcion para marcar o desmarcar una tarea
   function cambiarEstado(indice) {
     const nuevasTareas = [...tareas];
 
@@ -17,9 +36,29 @@ export default function ComponenteIntegrador() {
     setTareas(nuevasTareas);
   }
 
+  // Funcion para eliminar una tarea
+  function eliminarTarea(indice) {
+    const nuevasTareas = tareas.filter((tarea, posicion) => {
+      return posicion !== indice;
+    });
+
+    setTareas(nuevasTareas);
+  }
+
+  // Funcion para contar tareas pendientes
+  function contarPendientes() {
+    const pendientes = tareas.filter((tarea) => {
+      return tarea.comprado === false;
+    });
+
+    return pendientes.length;
+  }
+
   return (
     <div>
       <p>Componente integrador</p>
+
+      {/* Campo para escribir una tarea */}
       <input
         type="text"
         placeholder="Agregar tareas"
@@ -27,33 +66,48 @@ export default function ComponenteIntegrador() {
         onChange={(evento) => setTarea(evento.target.value)}
       />
 
-      <button onClick={agregarTarea}>Agregar</button>
+      {/* Boton para agregar */}
+      <button onClick={agregarTarea}>
+        Agregar
+      </button>
 
+      {/* Contador de tareas pendientes */}
+      <p>Tareas pendientes: {contarPendientes()}</p>
+
+      {/* Mostrar todas las tareas */}
       {tareas.map((tarea, indice) => (
-        <div key={indice}>
+        <div
+          key={indice}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "8px",
+            width: "100%"
+          }}
+        >
+          {/* Checkbox para marcar */}
           <input
             type="checkbox"
             checked={tarea.comprado}
             onChange={() => cambiarEstado(indice)}
           />
 
-          <p>{tarea.nombre}</p>
+          {/* Nombre de la tarea con tachado */}
+          <p
+            style={{
+              textDecoration: tarea.comprado ? "line-through" : "none"
+            }}
+          >
+            {tarea.nombre}
+          </p>
+
+          {/* Boton para eliminar */}
+          <button onClick={() => eliminarTarea(indice)}>
+            x
+          </button>
         </div>
       ))}
     </div>
   );
 }
-
-//spread operator para el set de los nuevos elementos con el array anterior
-//funcion para marcar o desmarcar una tarea
-//funcion para eliminar una tarea
-//funcion para contar las tareas pendientes
-//placeholder es la entrada de texto que esta dentro dentro del input
-//como guardar la nueva tarea en una nueva carrilla
-
-//set tareas sirve para modificar el valor
-//si esta marcado es true sino esta marcado es false
-//checkbox es como un placeholder solo que en ves de mostrar
-//una entrada de texto, podes marcar opciones dependiendo de
-//las que haya
-//en isquierda marca que esta comprado y en derecha marca para borrar
